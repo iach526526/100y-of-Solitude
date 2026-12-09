@@ -36,12 +36,23 @@ NAMES = {
 
 Z_MIN = 1.4  # z_score 沒有大於此值的詞不放入矩陣
 
+
+def normalize(word):
+    """CORPRO 註記規則: "烏蘇拉[烏蘇拉, 烏蘇拉．伊寬南]" 取逗號後的全名; 無逗號則去掉註記。"""
+    m = re.match(r"^(.*?)\[(.*)\]$", word)
+    if not m:
+        return word
+    base, note = m.groups()
+    if "," in note or "，" in note:
+        return re.split(r"[,，]", note)[-1].strip()
+    return base
+
 profiles = {}  # label -> set(top-N 詞), 檔案已依 z_score 遞減排序
 for stem, label in NAMES.items():
     with open(ROOT / "edge-result" / f"{stem}.csv", encoding="utf-8-sig") as f:
         rows = [r for r in csv.DictReader(f) if float(r["z_score"]) > Z_MIN][:N]
-    # 去掉 CORPRO 的註記, 例如 "烏蘇拉[烏蘇拉]" -> "烏蘇拉", 才能跨檔案對上同一個詞
-    profiles[label] = {re.sub(r"\[.*\]$", "", r["Word"]) for r in rows}
+    # 統一 CORPRO 註記格式, 才能跨檔案對上同一個詞
+    profiles[label] = {normalize(r["Word"]) for r in rows}
 
 out = ROOT / "network"
 out.mkdir(exist_ok=True)
