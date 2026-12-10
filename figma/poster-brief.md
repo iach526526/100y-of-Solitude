@@ -50,16 +50,17 @@ Logo 們在「數位人文計畫LOGO」這個資料夾
 ### 5. 專題說明（教研深度與學術性）
 
 - 研究方法：
-使用 CORPRO 根據文本建立語料庫與停用詞，語料庫為所有小說出現的主要角色人名，停用詞包含高頻助詞、低頻詞（同時滿足文本出現及詞頻次數>1），接著用透過共現分析（Co-occurrence Analysis），以各主要角色人名作為核心檢索詞，計算角色與其他詞彙之間的共現頻率及各統計關聯強度指標，逐個角色匯出成 CSV 檔案
-
-接著撰寫 Python 腳本用演算法過濾出共現指標［註］足夠高的詞彙和角色建立關聯矩陣匯入 Gephi 繪製網路圖，
 
 ## **研究方法**
+### 概要
+使用 CORPRO 根據文本建立語料庫與停用詞，語料庫為所有小說出現的主要角色人名，停用詞包含高頻助詞、低頻詞（同時滿足文本出現及詞頻次數>1），接著用透過共現分析（Co-occurrence Analysis），以各主要角色人名作為核心檢索詞，計算角色與其他詞彙之間的共現頻率及各統計關聯強度指標，逐個角色匯出成 CSV 檔案。
+
+接著撰寫 Python 腳本用演算法過濾出共現指標足夠高的詞彙和角色建立關聯矩陣匯入 Gephi 繪製網路圖和文字雲，
 
 
 ### **一、共現詞篩選（Co-occurrence Filtering）**
 
-為降低低頻詞彙及偶然共現對分析結果造成的影響，首先透過 CORPRO 所提供的互資訊（Mutual Information, MI）與 MI³ 指標，反推出各詞彙與角色的實際共現次數。
+為降低低頻詞彙及偶然共現對分析結果造成的影響，透過 CORPRO 所提供的互資訊（Mutual Information, MI）與 MI³ 指標，反推出各詞彙與角色的實際共現次數。
 
 由兩項指標之間的數學關係可得：
 
@@ -94,23 +95,20 @@ Logo 們在「數位人文計畫LOGO」這個資料夾
 
 若詞彙 \\(j\\) 為角色 \\(i\\) 的代表性共現詞，則矩陣元素為 1，反之則為 0。
 
-### **角色－詞彙二元關聯矩陣示意**
-
-以下為說明矩陣轉換方式的假設資料，非小說實際分析結果。
-
-透過二元矩陣將各角色的代表性詞彙轉換為相同維度的向量，使原先非結構化的小說文本能夠轉化為可進行數學運算及網絡分析的結構化資料。
-
 
 ### **四、社會網絡建構與視覺化**
 
-透過上述演算法，可將小說文本轉換為兩種不同形式的網絡結構，分別為角色與共現詞構成的二模網絡（Two-mode Network）
+透過上述演算法，可得出以下的圖片
 
-以Eccentricity 演算法區分節點顏色，
+（網路圖 svg 在 Figma）
+
 - 主要發現或成果：【待填】
-- 圖表或作品展示位置：【圖 1、圖 2 ……】
-- 參考文獻（選填）：
-  - [CORPRO 使用說明](https://nlp.cse.ntou.edu.tw/CORPRO/)
-  - [One Hundred Years of Solitude: how I analyzed my favorite book](https://medium.com/@finalfire/one-hundred-years-of-solitude-how-i-analyzed-my-favorite-book-6c20456480c8)
+
+
+### 五、繪製文字雲
+整理出每位角色周邊詞彙繪製文字雲，以具代表性的幾位角色為例：
+![Jose-Arcadio-Buendia](Jose-Arcadio-Buendia.png)
+![Ursula](Ursula.png)
 
 ### 6. 貢獻與心得（Contribution & Reflection）
 
@@ -120,6 +118,10 @@ Logo 們在「數位人文計畫LOGO」這個資料夾
 
 ### 7. 成果致謝（Acknowledgements）
 謝謝鄭怡玲在製作過程給我們許多有用回饋和操作技巧在，尤其在製作關係網路時陪我分析、整理複雜的表格，讓這樣的分析和圖得以誕生。
+
+- 參考文獻（選填）：
+  - [CORPRO 使用說明](https://nlp.cse.ntou.edu.tw/CORPRO/)
+  - [One Hundred Years of Solitude: how I analyzed my favorite book](https://medium.com/@finalfire/one-hundred-years-of-solitude-how-i-analyzed-my-favorite-book-6c20456480c8)
 
 ### 8. QR Code 與作品集
 
