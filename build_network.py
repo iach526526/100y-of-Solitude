@@ -36,12 +36,10 @@ NAMES = {
     "mao": "毛里西奧．巴比隆尼亞",
     "Gaston": "葛斯頓",
     "Remedios-Beauty": "美人蕾梅蒂絲",  # 新角色往後加, 保持既有 id 不變
+    "Amaranta": "阿瑪蘭塔"
 }
 
 FREQ_MIN = 2  # 共現次數低於此值的詞不放入矩陣
-
-# 沒有 edge-result 共現詞檔的角色: 只進節點表, 詞矩陣與相似度皆為 0 (節點 = NAMES + 此清單的聯集)
-EXTRA_NAMES = ["阿瑪蘭塔"]  # 蕾梅蒂絲已確認與蕾梅蒂絲．莫斯克德同一人, 合併移除
 
 
 def normalize(word):
@@ -59,8 +57,8 @@ for stem, label in NAMES.items():
     with open(ROOT / "edge-result" / f"{stem}.csv", encoding="utf-8-sig") as f:
         rows = []
         for r in csv.DictReader(f):
-            # CORPRO 的 MI^3 - MI = 3*log2(共現次數), 反推實際共現頻率
-            freq = round(2 ** ((float(r["MI^3"]) - float(r["MI"])) / 3))
+            # CORPRO 的 MI^3 - MI = 2*log2(共現次數), 反推實際共現頻率 (已對文本驗證: 上校=203次)
+            freq = round(2 ** ((float(r["MI^3"]) - float(r["MI"])) / 2))
             if freq >= FREQ_MIN:
                 rows.append(r)
     rows.sort(key=lambda r: -float(r["log-likelihood"]))
@@ -70,7 +68,7 @@ for stem, label in NAMES.items():
 out = ROOT / "network"
 out.mkdir(exist_ok=True)
 vocab = sorted({w for words in profiles.values() for w in words})
-labels = list(profiles) + [n for n in EXTRA_NAMES if n not in profiles]
+labels = list(profiles)
 
 with open(out / "characters_words.csv", "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
